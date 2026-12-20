@@ -59,7 +59,7 @@ public final class Journal {
             return Collections.emptyList();
         }
         List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-        return Collections.unmodifiableList(lines.subList(Math.min(1, lines.size()), lines.size()));
+        return Collections.unmodifiableList(lines);
     }
 
     public List<String> search(LocalDate date) throws IOException {
@@ -81,5 +81,13 @@ public final class Journal {
             }
         }
         return Collections.unmodifiableList(matches);
+    }
+
+    public List<String> list(int lim) throws IOException {
+        if (lim <= 0) throw new IllegalArgumentException("Non-Positive Integer...");
+        List<String> allLines = list();
+        if (allLines.isEmpty()) return Collections.emptyList();
+        int fromInd = Math.max(0, allLines.size() - lim);
+        return Collections.unmodifiableList(allLines.subList(fromInd, allLines.size()));
     }
 }
