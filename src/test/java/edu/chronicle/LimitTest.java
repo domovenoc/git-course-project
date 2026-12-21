@@ -36,7 +36,7 @@ class LimitTest {
     }
 
     @Test void emptyJournalReturnsEmptyList() throws Exception {
-        Path file = directory.resolve("journal.txt");
+        Path file = directory.resolve("miss.txt");
         Files.createFile(file);
         assertTrue(new Journal(file, clock).list(5).isEmpty());
     }
